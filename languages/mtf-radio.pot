@@ -1,0 +1,997 @@
+# Copyright (C) 2026 Milton Triviño Fuquen
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MTF Radio 1.6.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mtf-radio\n"
+"POT-Creation-Date: 2026-11-19 04:58+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: mtf-radio\n"
+
+#: blocks/player/index.js:23
+#: includes/class-mtf-radio-settings.php:428
+msgid "Player"
+msgstr ""
+
+#: blocks/player/index.js:25
+#: includes/class-mtf-radio-settings.php:453
+msgid "Style"
+msgstr ""
+
+#: blocks/player/index.js:28
+msgid "Plugin settings default"
+msgstr ""
+
+#: blocks/player/index.js:29
+#: includes/class-mtf-radio-settings.php:459
+#: includes/class-mtf-radio-settings.php:591
+#: includes/class-mtf-radio-widget.php:55
+msgid "Card"
+msgstr ""
+
+#: blocks/player/index.js:30
+#: includes/class-mtf-radio-settings.php:460
+#: includes/class-mtf-radio-settings.php:592
+#: includes/class-mtf-radio-widget.php:56
+msgid "Compact"
+msgstr ""
+
+#: blocks/player/index.js:35
+msgid "Colors, font, spacing and borders: in this block's Styles tab. Overall design: Settings → MTF Radio."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:78
+#: includes/class-mtf-radio-player.php:206
+msgid "Paused"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:79
+msgid "Connecting…"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:80
+msgid "LIVE"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:81
+msgid "Reconnecting…"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:82
+msgid "Offline"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:83
+#: includes/class-mtf-radio-player.php:209
+msgid "Listen"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:84
+msgid "Pause"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:85
+msgid "Your internet connection is unavailable. The radio will resume on its own when it comes back."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:86
+msgid "The station is on the air, but the connection is slow or unstable. Still trying."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:87
+msgid "The station is not broadcasting right now. The radio will resume on its own as soon as the signal returns."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:88
+msgid "The station's server is not responding right now. The radio will resume on its own as soon as it is back."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:89
+msgid "Reconnecting to the station…"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:90
+msgid "Could not connect. Tap ▶ to try again."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:91
+msgid "The station's servers have not been set up yet."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:92
+msgid "Tap anywhere on the page to start listening."
+msgstr ""
+
+#. translators: %s: station name
+#: includes/class-mtf-radio-player.php:191
+#, php-format
+msgid "%s player"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:194
+msgid "This is how the team notice looks."
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:207
+msgid "Song title – Artist"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php:219
+msgid "Listen in a separate window"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:100
+#: includes/class-mtf-radio-settings.php:209
+#: includes/class-mtf-radio-widget.php:18
+msgid "MTF Radio"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:139
+msgid "Enter at least one server or a central configuration; otherwise the player will have nothing to play."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:187
+#: includes/class-mtf-radio-settings.php:254
+msgid "Choose logo"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:188
+msgid "Use this logo"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:201
+msgid "General"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:202
+#: includes/class-mtf-radio-settings.php:334
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:203
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:204
+msgid "User guide"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:242
+msgid "Station"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:245
+msgid "Station name"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:249
+#: includes/class-mtf-radio-settings.php:561
+msgid "Logo"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:255
+msgid "Remove"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:257
+msgid "Square, ideally 512 × 512 px. It also appears on the phone's lock screen."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:262
+msgid "Streaming servers"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:263
+msgid "The player tries the servers in this order. If one fails it moves to the next one that is broadcasting, and returns to the first when it recovers."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:266
+msgid "Servers"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:269
+msgid "One address per line, in order of preference. https:// only."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:273
+msgid "Central configuration (optional)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:276
+msgid "If your station has an app, it can read the same configuration (a Firebase document or a JSON file). If set, it takes priority over the list above, which stays as a backup. Details in the User guide."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:281
+#: includes/class-mtf-radio-settings.php:313
+#: includes/class-mtf-radio-settings.php:562
+msgid "Now playing"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:284
+msgid "Where the title comes from"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:288
+msgid "Automatic (titles address if set; otherwise the server)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:289
+msgid "Only from a titles address (JSON)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:290
+msgid "Only from the server's status page (Icecast)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:291
+msgid "Don't show titles"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:300
+msgid "Titles address (optional)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:303
+msgid "JSON with \"titulo\" and \"actualizado\" (Unix seconds). A title older than 60 minutes is not shown."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:308
+msgid "What to show and where"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:311
+msgid "Elements"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:314
+msgid "Team notice (from the central configuration)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:315
+msgid "\"Listen in a separate window\" (keeps playing while browsing)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:319
+msgid "When the page opens"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:321
+msgid "Start playing automatically"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:322
+msgid "Before turning it on:"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:322
+msgid "browsers (Chrome, Edge, Safari, Firefox) usually don't let a page play sound until the visitor taps or clicks it. It is a browser rule that no player can skip, so for most visitors the radio won't start by itself."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:322
+msgid "When the browser blocks it, the player asks the visitor to tap anywhere on the page and the radio starts with that first tap or click. Some regular listeners may hear it start on its own. If the visitor pauses it, it won't start again on its own while they browse the site."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:326
+msgid "Sticky bar across the site"
+msgstr ""
+
+#. translators: %s: link to the Appearance tab
+#: includes/class-mtf-radio-settings.php:333
+#, php-format
+msgid "Turn it on and adjust it in the %s tab."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:408
+msgid "Button (main)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:409
+msgid "Button (highlight)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:410
+msgid "Accent (LIVE, notice)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:411
+msgid "Background"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:412
+msgid "Surface (card)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:413
+msgid "Secondary text"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:414
+msgid "Error"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:417
+msgid "Bar background"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:418
+msgid "Text"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:419
+msgid "Button"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:420
+msgid "Accent (LIVE)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:431
+msgid "Design"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:437
+msgid "Use the theme design"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:437
+msgid "uses your site's fonts and colors"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:438
+msgid "Custom"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:438
+msgid "with your colors"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:446
+msgid "Accent color"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:448
+msgid "Button and details"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:449
+msgid "Optional. Empty = uses the color of your site's links and buttons."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:468
+msgid "Corners"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:474
+msgid "Rounded"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:475
+msgid "Square"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:483
+msgid "Colors"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:496
+#: includes/class-mtf-radio-stats.php:1053
+msgid "Sticky bar"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:499
+msgid "Show"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:502
+msgid "Show the player as a sticky bar on every page"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:506
+msgid "Bottom"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:507
+msgid "Top"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:515
+msgid "Bar design"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:521
+msgid "Same as the player"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:522
+msgid "Theme design"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:523
+msgid "Own colors for the bar"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:531
+msgid "Bar colors"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:543
+msgid "Size"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:549
+msgid "Normal"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:550
+msgid "Slim"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:558
+msgid "What it shows"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:563
+msgid "\"Listen in a separate window\""
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:568
+msgid "On phones"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:574
+msgid "Full bar"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:575
+msgid "Only the button and the name"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:585
+msgid "Restore default colors"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:588
+#: includes/class-mtf-radio-settings.php:589
+msgid "Preview"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:590
+msgid "Show preview of"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:593
+msgid "Bar"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:594
+msgid "View as phone"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:600
+msgid "Changes show here instantly and apply to the site when you save. With \"theme design\" the preview is approximate: on your site it will use the theme's real fonts and colors."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:65
+msgid "Every 5 minutes (MTF Radio)"
+msgstr ""
+
+#. translators: %d: seconds
+#: includes/class-mtf-radio-stats.php:470
+#, php-format
+msgid "%d s"
+msgstr ""
+
+#. translators: %d: minutes
+#: includes/class-mtf-radio-stats.php:474
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#. translators: 1: hours, 2: minutes
+#: includes/class-mtf-radio-stats.php:477
+#, php-format
+msgid "%1$d h %2$02d min"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:500
+msgid "Save player statistics"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:500
+msgid "how many listen from this site, when, through which server and from where (bar, block, separate window). Works with any server."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:501
+msgid "Also record the listeners reported by the servers"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:501
+msgid "only for Icecast/AzuraCast servers with a status page; includes people listening through the app or other players."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:502
+msgid "No cookies, no IP addresses and nobody is identified: each listen is saved anonymously (start, duration, server and where from) in your site's database, with counters every 5 minutes for the charts. Kept for 400 days."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:503
+msgid "Save"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:506
+msgid "No data yet. It appears as soon as someone listens to the radio from the site."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:550
+msgid "Listening now from the site"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:551
+msgid "Today's peak"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:552
+msgid "Listens started today"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:553
+msgid "Hours listened today"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:556
+msgid "Average listen today"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:560
+#: includes/class-mtf-radio-stats.php:747
+msgid "According to the servers (includes app)"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:563
+msgid "Now and today"
+msgstr ""
+
+#. translators: %s: number of listeners
+#: includes/class-mtf-radio-stats.php:711
+#, php-format
+msgid "site: %s"
+msgstr ""
+
+#. translators: %s: number of listeners
+#: includes/class-mtf-radio-stats.php:716
+#, php-format
+msgid "servers: %s"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:736
+msgid "Last 24 hours"
+msgstr ""
+
+#. translators: 1: peak, 2: average
+#: includes/class-mtf-radio-stats.php:740
+#, php-format
+msgid "From the site — peak: %1$s · average: %2$s"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:746
+msgid "From the site (player)"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:750
+msgid "Listeners over the last 24 hours, every 5 minutes"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:751
+msgid "Listeners every 5 minutes. Hover over the chart to see each moment."
+msgstr ""
+
+#. translators: 1: date, 2: peak, 3: peak time, 4: listens, 5: hours
+#: includes/class-mtf-radio-stats.php:825
+#, php-format
+msgid "%1$s — peak %2$s at %3$s · %4$s listens · %5$s hours"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:837
+#: includes/class-mtf-radio-stats.php:1088
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:839
+msgid "Daily peak listeners from the site, last 30 days"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:840
+msgid "Daily peak listeners. Hover over a bar to see the peak time, listens and hours."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:843
+msgid "View as table"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:846
+msgid "Day"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:847
+msgid "Peak"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:848
+msgid "Peak time"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:849
+msgid "Average"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:850
+#: includes/class-mtf-radio-stats.php:1130
+msgid "Listens started"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:851
+msgid "Hours listened"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:852
+#: includes/class-mtf-radio-stats.php:1031
+#: includes/class-mtf-radio-stats.php:1131
+#: includes/class-mtf-radio-stats.php:1186
+msgid "Server changes"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:900
+msgid "Mon"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:901
+msgid "Tue"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:902
+msgid "Wed"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:903
+msgid "Thu"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:904
+msgid "Fri"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:905
+msgid "Sat"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:906
+msgid "Sun"
+msgstr ""
+
+#. translators: 1: day, 2: hour, 3: average
+#: includes/class-mtf-radio-stats.php:929
+#, php-format
+msgid "%1$s %2$s – average %3$s listeners"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:936
+msgid "No data yet"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:942
+msgid "When people listen most"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:944
+msgid "Average listeners by weekday and hour, last 30 days"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:946
+msgid "Less"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:946
+msgid "More"
+msgstr ""
+
+#. translators: %s: highest average
+#: includes/class-mtf-radio-stats.php:949
+#, php-format
+msgid "Average listeners from the site by day and hour (last 30 days, site time). The darkest shade is %s."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:964
+msgid "No data yet."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:996
+msgid "By server (7 days)"
+msgstr ""
+
+#. translators: %s: number of changes
+#: includes/class-mtf-radio-stats.php:1001
+#, php-format
+msgid "The player switched servers %s time due to failures."
+msgid_plural "The player switched servers %s times due to failures."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-mtf-radio-stats.php:1006
+msgid "Where they listen from (7 days)"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1024
+msgid "Latest listens"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1027
+#: includes/class-mtf-radio-stats.php:1186
+msgid "Started"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1028
+msgid "Duration"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1029
+#: includes/class-mtf-radio-stats.php:1186
+msgid "Server"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1030
+#: includes/class-mtf-radio-stats.php:1186
+msgid "From"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1038
+msgid "listening now"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1046
+msgid "The last 30 listens from the site. Each one is anonymous: no cookies, no IP address and no data about the person."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1054
+msgid "Player on a page (block, shortcode or widget)"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1055
+msgid "Separate window"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1056
+msgid "Autoplay"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1081
+msgid "Download data"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1085
+msgid "Period"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1087
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1089
+msgid "Last 90 days"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1090
+msgid "All"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1092
+msgid "Content"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1094
+msgid "Summary every 5 minutes"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1095
+msgid "One row per listen"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1097
+msgid "Download CSV (Excel)"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-mtf-radio-stats.php:1102
+#, php-format
+msgid "Summary: one row per 5 minutes with listeners from the site, listens started, server changes, listeners per server and, if enabled, what the servers report. One row per listen: start, end, duration, server, where from and server changes. Data since %s."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1111
+msgid "You don't have permission to do this."
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1129
+msgid "Listeners from the site"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1132
+msgid "Listeners according to the servers"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1135
+msgid "Date and time"
+msgstr ""
+
+#. translators: %s: server name
+#: includes/class-mtf-radio-stats.php:1147
+#, php-format
+msgid "Server %s"
+msgstr ""
+
+#. translators: %s: where the player was (bar, page, window, autoplay)
+#: includes/class-mtf-radio-stats.php:1150
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1186
+msgid "Last signal"
+msgstr ""
+
+#: includes/class-mtf-radio-stats.php:1186
+msgid "Minutes"
+msgstr ""
+
+#: includes/class-mtf-radio-widget.php:19
+msgid "Live station player."
+msgstr ""
+
+#: includes/class-mtf-radio-widget.php:48
+msgid "Title (optional):"
+msgstr ""
+
+#: includes/class-mtf-radio-widget.php:52
+msgid "Style:"
+msgstr ""
+
+#: includes/class-mtf-radio-widget.php:54
+msgid "Settings default"
+msgstr ""
+
+#: mtf-radio.php:81
+msgid "Settings"
+msgstr ""
+
+#: mtf-radio.php:82
+msgid "Guide"
+msgstr ""
+
+#. Description of the plugin
+#: mtf-radio.php
+msgid "Live radio player with several servers: if one fails it switches to another one that is broadcasting, reconnects on its own and shows the song that is playing. No cookies and no data collection."
+msgstr ""
+
+#. Author of the plugin
+#: mtf-radio.php
+msgid "Milton Triviño Fuquen"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block description"
+msgid "Live station player with automatic server failover."
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block title"
+msgid "MTF Radio"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "radio"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "station"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "streaming"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "audio"
+msgstr ""
+
+#: blocks/player/block.json
+msgctxt "block keyword"
+msgid "live"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Mute"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Unmute"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Volume"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Expand player"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Minimize player"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Show player"
+msgstr ""
+
+#. translators: %s: station name
+#: includes/class-mtf-radio-player.php
+#, php-format
+msgid "On air · %s"
+msgstr ""
+
+#: includes/class-mtf-radio-player.php
+msgid "Close"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "MTF Radio — Settings"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "MTF Radio — Statistics"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "MTF Radio — User guide"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "Play button"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "On the right"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "On the left"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "Button to minimize the bar to a bubble"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "Button to expand the player into a large panel"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php
+msgid "Volume control (computers only; phones use their own buttons)"
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:106
+msgid "This site uses the MTF Radio plugin to play the radio station live."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:106
+msgid "When you press play, your browser connects directly to the station's streaming servers to receive the audio. Like any web request, those servers receive your IP address and browser details; their own terms and privacy policies apply."
+msgstr ""
+
+#: includes/class-mtf-radio-settings.php:106
+msgid "If listening statistics are turned on, this site stores an anonymous record of each listen in its own database: start time, duration, server used, where on the site it was played (bar, block or separate window) and server changes. Each listen is identified only by a random code that exists in that browser tab while it plays. No cookies, IP addresses or personal data are stored, and nothing is sent to third parties. Records are deleted after 400 days."
+msgstr ""

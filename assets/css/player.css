@@ -1,0 +1,478 @@
+/*
+ * MTF Radio — reproductor.
+ * Dos diseños: "custom" (colores propios, en variables) y "theme" (hereda letra y colores del tema).
+ */
+
+.mtfr-player {
+	--mtfr-primary: #3CAF3C;
+	--mtfr-primary-2: #56C956;
+	--mtfr-accent: #86EFAC;
+	--mtfr-bg: #070D07;
+	--mtfr-surface: #0F1A0F;
+	--mtfr-muted: #94A394;
+	--mtfr-error: #EF4444;
+	--mtfr-text: #F2F7F2;
+	--mtfr-radius: 20px;
+	box-sizing: border-box;
+	font-size: 16px;
+	line-height: 1.4;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--mtfr-text);
+}
+.mtfr-player *, .mtfr-player *::before, .mtfr-player *::after { box-sizing: border-box; }
+.mtfr-player [hidden] { display: none !important; }
+.mtfr-player .mtfr-name, .mtfr-player .mtfr-title, .mtfr-player .mtfr-msg, .mtfr-player .mtfr-notice { font-family: inherit; letter-spacing: normal; text-transform: none; margin: 0; }
+.mtfr-corners--square { --mtfr-radius: 4px; }
+.mtfr-ico { display: block; width: 1em; height: 1em; }
+
+/* ---------- Tarjeta ---------- */
+.mtfr-player--card, .mtfr-player--compact, .mtfr-player--popup {
+	max-width: 560px;
+	margin-left: auto; margin-right: auto;
+	padding: 1.25em;
+	border-radius: var(--mtfr-radius);
+	background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--mtfr-primary) 22%, var(--mtfr-surface)) 0%, var(--mtfr-surface) 55%, var(--mtfr-bg) 100%);
+	box-shadow: 0 18px 40px rgb(0 0 0 / .3), inset 0 0 0 1px color-mix(in srgb, var(--mtfr-text) 7%, transparent);
+}
+.mtfr-player--compact { max-width: 440px; padding: .75em .9em; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mtfr-text) 7%, transparent); }
+
+.mtfr-notice {
+	display: flex; gap: .6em; align-items: flex-start;
+	margin: 0 0 1em; padding: .6em .9em;
+	border-radius: calc(var(--mtfr-radius) * .6);
+	background: color-mix(in srgb, var(--mtfr-accent) 12%, transparent);
+	color: var(--mtfr-accent);
+	font-size: .875em; font-weight: 600;
+}
+.mtfr-notice .mtfr-ico { flex: 0 0 auto; width: 1.15em; height: 1.15em; margin-top: .1em; }
+
+.mtfr-main { display: flex; align-items: center; gap: 1em; }
+.mtfr-logo {
+	flex: 0 0 auto; width: 4em; height: 4em; border-radius: calc(var(--mtfr-radius) * .7); object-fit: cover;
+	background: var(--mtfr-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 9%, transparent);
+}
+.mtfr-logo--text { display: flex; align-items: center; justify-content: center; color: var(--mtfr-primary-2); }
+.mtfr-logo--text .mtfr-ico { width: 1.8em; height: 1.8em; }
+.mtfr-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .25em; }
+.mtfr-player .mtfr-name { font-weight: 800; font-size: 1.06em; line-height: 1.2; }
+.mtfr-status {
+	align-self: flex-start; display: inline-flex; align-items: center; gap: .4em;
+	font-size: .75em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mtfr-muted);
+}
+.mtfr-player[data-estado="vivo"] .mtfr-status { color: var(--mtfr-accent); }
+.mtfr-player[data-estado="vivo"] .mtfr-status::before {
+	content: ""; width: .6em; height: .6em; border-radius: 50%; background: var(--mtfr-error);
+	animation: mtfr-pulso 1.6s ease-out infinite;
+}
+.mtfr-player .mtfr-title { font-size: .875em; color: var(--mtfr-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Canción con el ecualizador (solo se mueve mientras suena). */
+.mtfr-line { display: flex; align-items: center; gap: .5em; min-width: 0; }
+.mtfr-line .mtfr-title { flex: 1 1 auto; min-width: 0; }
+.mtfr-eq { display: none; flex: 0 0 auto; align-items: flex-end; gap: 2px; height: .85em; }
+.mtfr-eq i { display: block; width: 3px; height: 100%; border-radius: 2px; background: var(--mtfr-accent); transform-origin: bottom; animation: mtfr-eq 1s ease-in-out infinite; }
+.mtfr-eq i:nth-child(2) { animation-delay: -.35s; animation-duration: .8s; }
+.mtfr-eq i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.15s; }
+.mtfr-player[data-estado="vivo"] .mtfr-line:has(.mtfr-title:not([hidden])) .mtfr-eq { display: inline-flex; }
+.mtfr-line:has(.mtfr-title[hidden]) { display: none; }
+
+/* Botón */
+.mtfr-player .mtfr-btn {
+	position: relative; flex: 0 0 auto; width: 4em; height: 4em; padding: 0; margin: 0; border: 0; border-radius: 50%;
+	display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+	color: #fff; font-size: 1em; line-height: 1;
+	background: linear-gradient(145deg, var(--mtfr-primary-2), var(--mtfr-primary));
+	box-shadow: 0 10px 24px color-mix(in srgb, var(--mtfr-primary) 45%, transparent);
+	transition: transform .15s ease;
+}
+/* Mientras suena, una onda sale del botón. */
+.mtfr-player[data-estado="vivo"] .mtfr-btn::after {
+	content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--mtfr-primary-2) 70%, transparent);
+	animation: mtfr-onda 2.2s ease-out infinite;
+}
+.mtfr-player .mtfr-btn:hover { transform: scale(1.05); }
+.mtfr-player .mtfr-btn:active { transform: scale(.97); }
+.mtfr-player .mtfr-btn:focus-visible { outline: 3px solid var(--mtfr-accent); outline-offset: 3px; }
+.mtfr-btn .mtfr-ico { width: 1.9em; height: 1.9em; }
+.mtfr-ico--pause, .mtfr-spinner { display: none !important; }
+.mtfr-player[data-estado="vivo"] .mtfr-ico--play { display: none; }
+.mtfr-player[data-estado="vivo"] .mtfr-ico--pause { display: block !important; }
+.mtfr-player[data-estado="conectando"] .mtfr-ico--play,
+.mtfr-player[data-estado="esperando"] .mtfr-ico--play { display: none; }
+.mtfr-player[data-estado="conectando"] .mtfr-spinner,
+.mtfr-player[data-estado="esperando"] .mtfr-spinner {
+	display: block !important; width: 1.6em; height: 1.6em; border-radius: 50%;
+	border: .2em solid color-mix(in srgb, currentColor 35%, transparent); border-top-color: currentColor; animation: mtfr-gira .8s linear infinite;
+}
+
+.mtfr-player .mtfr-msg { margin-top: .9em; padding: .6em .9em; border-radius: calc(var(--mtfr-radius) * .6); background: color-mix(in srgb, currentColor 6%, transparent); color: var(--mtfr-muted); font-size: .875em; }
+.mtfr-player[data-estado="rendido"] .mtfr-msg { color: inherit; background: color-mix(in srgb, var(--mtfr-error) 22%, transparent); }
+
+/* Enlace a la ventana aparte (selectores reforzados: los temas suelen pintar todos los enlaces). */
+.mtfr-player a.mtfr-popup-link, .mtfr-player a.mtfr-popup-link:visited {
+	display: inline-flex; align-items: center; gap: .4em; margin-top: .9em;
+	font-size: .8125em; font-weight: 600; color: var(--mtfr-muted) !important; text-decoration: none !important; border: 0; box-shadow: none;
+}
+.mtfr-player a.mtfr-popup-link:hover, .mtfr-player a.mtfr-popup-link:focus-visible { color: var(--mtfr-accent) !important; text-decoration: underline !important; }
+
+/* Compacto */
+.mtfr-player--compact .mtfr-main { gap: .75em; }
+.mtfr-player--compact .mtfr-logo { width: 2.75em; height: 2.75em; }
+.mtfr-player--compact .mtfr-btn { width: 3em; height: 3em; }
+.mtfr-player--compact .mtfr-btn .mtfr-ico { width: 1.4em; height: 1.4em; }
+.mtfr-player--compact .mtfr-title { -webkit-line-clamp: 1; }
+.mtfr-player--compact .mtfr-notice, .mtfr-player--compact .mtfr-msg { margin: .6em 0 0; }
+.mtfr-player--compact .mtfr-notice { order: 3; }
+.mtfr-player--compact a.mtfr-popup-link { margin-top: .5em; }
+
+/* ---------- Barra fija: de borde a borde, esquinas rectas, efecto vidrio ---------- */
+.mtfr-player--bar {
+	position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990;
+	padding: .6em 1.25em;
+	padding: .6em max(1.25em, env(safe-area-inset-left)) max(.6em, env(safe-area-inset-bottom));
+	border-radius: 0;
+	background:
+		radial-gradient(60% 180% at 0% 50%, color-mix(in srgb, var(--mtfr-primary) 22%, transparent), transparent 70%),
+		color-mix(in srgb, var(--mtfr-surface) 93%, transparent);
+	-webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+	box-shadow: 0 -12px 32px rgb(0 0 0 / .22);
+	display: flex; flex-wrap: wrap; align-items: center; column-gap: .55em;
+	container-type: inline-size;
+}
+/* Línea de color arriba (abajo, en la barra superior); mientras suena, una luz la recorre. */
+.mtfr-player--bar::before {
+	content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+	background: linear-gradient(90deg, var(--mtfr-primary), var(--mtfr-accent), var(--mtfr-primary-2), var(--mtfr-primary));
+}
+.mtfr-player--bar::after {
+	content: ""; position: absolute; top: 0; left: 0; width: 22%; height: 3px; pointer-events: none; opacity: 0;
+	background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 85%, var(--mtfr-accent)), transparent);
+	filter: blur(1px);
+}
+.mtfr-player--bar[data-estado="vivo"]::after { opacity: 1; animation: mtfr-luz 3.2s ease-in-out infinite; }
+.mtfr-player--bar.mtfr-player--top { top: 0; bottom: auto; box-shadow: 0 12px 32px rgb(0 0 0 / .22); }
+.mtfr-player--bar.mtfr-player--top::before, .mtfr-player--bar.mtfr-player--top::after { top: auto; bottom: 0; }
+.admin-bar .mtfr-player--bar.mtfr-player--top { top: 32px; }
+@media (max-width: 782px) { .admin-bar .mtfr-player--bar.mtfr-player--top { top: 46px; } }
+.mtfr-player--bar .mtfr-main { flex: 1 1 0; min-width: 0; gap: .8em; }
+.mtfr-player--bar .mtfr-logo { width: 3em; height: 3em; border-radius: calc(var(--mtfr-radius) * .55); box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent), 0 6px 22px color-mix(in srgb, var(--mtfr-primary) 45%, transparent); }
+.mtfr-player--bar .mtfr-btn { width: 3.25em; height: 3.25em; margin-left: auto; }
+.mtfr-player--bar.mtfr-play--left .mtfr-btn { order: -1; margin-left: 0; }
+.mtfr-player--bar .mtfr-btn .mtfr-ico { width: 1.5em; height: 1.5em; }
+
+/* Nombre y EN VIVO en una línea; ecualizador y canción en la siguiente. */
+.mtfr-player--bar .mtfr-info { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .7em; row-gap: .15em; }
+.mtfr-player--bar .mtfr-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mtfr-player--bar .mtfr-status { align-self: center; }
+.mtfr-player--bar .mtfr-line { flex: 1 0 100%; }
+.mtfr-player--bar .mtfr-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; opacity: .85; }
+
+.mtfr-player--bar .mtfr-notice { order: -2; flex: 1 0 100%; margin: .2em 0 .5em; padding: .4em .75em; }
+.mtfr-player--bar .mtfr-msg { order: 5; flex: 1 0 100%; margin: .45em 0 .1em; padding: .35em .75em; font-size: .8125em; }
+
+/* Botón de ventana aparte: solo el ícono, redondo. */
+.mtfr-player--bar a.mtfr-popup-link {
+	margin: 0; width: 2.5em; height: 2.5em; justify-content: center; border-radius: 50%; flex: 0 0 auto;
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.mtfr-player--bar a.mtfr-popup-link .mtfr-ico { width: 1.2em; height: 1.2em; }
+.mtfr-player--bar a.mtfr-popup-link:hover, .mtfr-player--bar a.mtfr-popup-link:focus-visible { background: color-mix(in srgb, var(--mtfr-accent) 18%, transparent); text-decoration: none !important; }
+.mtfr-player--bar a.mtfr-popup-link:focus-visible { outline: 2px solid var(--mtfr-accent); outline-offset: 2px; }
+.mtfr-player--bar .mtfr-popup-txt { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones pequeños de la barra (minimizar; más adelante, ampliar). */
+.mtfr-player .mtfr-tool, .mtfr-player .mtfr-bubble { font: inherit; -webkit-appearance: none; appearance: none; }
+.mtfr-player .mtfr-tool {
+	flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+	width: 2.5em; height: 2.5em; padding: 0; margin: 0; border: 0; border-radius: 50%; cursor: pointer;
+	color: var(--mtfr-muted); background: color-mix(in srgb, currentColor 8%, transparent); transition: background .2s, color .2s;
+}
+.mtfr-player .mtfr-tool .mtfr-ico { width: 1.2em; height: 1.2em; }
+.mtfr-player .mtfr-tool:hover, .mtfr-player .mtfr-tool:focus-visible { color: var(--mtfr-accent); background: color-mix(in srgb, var(--mtfr-accent) 18%, transparent); }
+.mtfr-player .mtfr-tool:focus-visible { outline: 2px solid var(--mtfr-accent); outline-offset: 2px; }
+.mtfr-design--theme .mtfr-tool { color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); }
+.mtfr-player.mtfr-sin-minimizar .mtfr-tool--min, .mtfr-player.mtfr-sin-minimizar .mtfr-bubble, .mtfr-player.mtfr-sin-ampliar .mtfr-tool--max { display: none !important; }
+
+/* ---------- Volumen (solo computador) ---------- */
+.mtfr-vol { display: inline-flex; align-items: center; gap: .3em; flex: 0 0 auto; }
+.mtfr-vol .mtfr-ico--mudo, .mtfr-vol.mtfr-vol--mudo .mtfr-ico--vol { display: none; }
+.mtfr-vol.mtfr-vol--mudo .mtfr-ico--mudo { display: block; }
+.mtfr-player .mtfr-vol__range {
+	--mtfr-vol: 100%;
+	-webkit-appearance: none; appearance: none; width: 6.5em; height: 1.5em; min-height: 0; margin: 0; cursor: pointer;
+	/* Algunos temas pintan todos los campos: se anulan su borde, relleno, fondo y sombra. */
+	padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0;
+}
+.mtfr-vol__range::-webkit-slider-runnable-track {
+	height: 4px; border-radius: 4px;
+	background: linear-gradient(90deg, var(--mtfr-primary-2) 0 var(--mtfr-vol), color-mix(in srgb, currentColor 22%, transparent) var(--mtfr-vol) 100%);
+}
+.mtfr-vol__range::-moz-range-track { height: 4px; border-radius: 4px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.mtfr-vol__range::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--mtfr-primary-2); }
+.mtfr-vol__range::-webkit-slider-thumb {
+	-webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%;
+	background: var(--mtfr-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mtfr-primary-2) 45%, transparent);
+	transition: transform .15s;
+}
+.mtfr-vol__range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--mtfr-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mtfr-primary-2) 45%, transparent); }
+.mtfr-design--theme .mtfr-vol__range::-webkit-slider-thumb { background: var(--mtfr-primary); box-shadow: none; }
+.mtfr-design--theme .mtfr-vol__range::-moz-range-thumb { background: var(--mtfr-primary); box-shadow: none; }
+.mtfr-vol__range:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.mtfr-vol__range:focus-visible { outline: 2px solid var(--mtfr-accent); outline-offset: 3px; border-radius: 4px; }
+.mtfr-player--panel .mtfr-vol { display: flex; justify-content: center; margin-top: 1em; }
+.mtfr-player--panel .mtfr-vol__range { width: 10em; }
+/* Oculto en celulares y tabletas, si el aparato no deja cambiarlo, o si el administrador lo apagó. */
+.mtfr-player.mtfr-sin-volumen .mtfr-vol, html.mtfr-sin-vol-aparato .mtfr-vol, .mtfr-player--bar.mtfr-min .mtfr-vol { display: none !important; }
+@media (hover: none), (pointer: coarse) { .mtfr-vol { display: none !important; } }
+.mtfr-preview-stage .mtfr-vol { display: inline-flex !important; }
+.mtfr-preview-stage .mtfr-player.mtfr-sin-volumen .mtfr-vol { display: none !important; }
+
+/* ---------- Burbuja (barra minimizada) ---------- */
+.mtfr-player .mtfr-bubble { display: none; }
+.mtfr-player--bar.mtfr-min {
+	left: auto; right: 16px; top: auto; bottom: 16px;
+	right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+	width: auto; padding: 0; background: none; box-shadow: none; border-radius: 50%;
+	-webkit-backdrop-filter: none; backdrop-filter: none; container-type: normal;
+}
+.admin-bar .mtfr-player--bar.mtfr-min { top: auto; }
+.mtfr-player--bar.mtfr-min::before, .mtfr-player--bar.mtfr-min::after { display: none; }
+.mtfr-player--bar.mtfr-min > :not(.mtfr-bubble) { display: none !important; }
+.mtfr-player--bar.mtfr-min .mtfr-bubble {
+	position: relative; display: block; width: 3.75em; height: 3.75em; padding: 0; margin: 0; border: 0; border-radius: 50%; cursor: pointer;
+	background: var(--mtfr-surface); box-shadow: 0 8px 24px rgb(0 0 0 / .35), 0 0 0 1px color-mix(in srgb, var(--mtfr-text) 10%, transparent);
+	animation: mtfr-aparece .25s ease-out; transition: transform .15s ease;
+}
+.mtfr-player--bar.mtfr-min .mtfr-bubble:hover { transform: scale(1.06); }
+.mtfr-player--bar.mtfr-min .mtfr-bubble:focus-visible { outline: 3px solid var(--mtfr-accent); outline-offset: 3px; }
+.mtfr-bubble__logo { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 50%; object-fit: cover; background: var(--mtfr-bg); }
+.mtfr-bubble__logo--icon { display: flex; align-items: center; justify-content: center; color: var(--mtfr-primary-2); }
+.mtfr-bubble__logo--icon .mtfr-ico { width: 1.6em; height: 1.6em; }
+/* Anillo: quieto en pausa; gira en verde mientras suena; gira lento y gris mientras conecta. */
+.mtfr-bubble__ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mtfr-muted) 45%, transparent); }
+.mtfr-player[data-estado="vivo"] .mtfr-bubble__ring,
+.mtfr-player[data-estado="conectando"] .mtfr-bubble__ring,
+.mtfr-player[data-estado="esperando"] .mtfr-bubble__ring {
+	border: 0; padding: 3px;
+	background: conic-gradient(var(--mtfr-primary), var(--mtfr-accent), var(--mtfr-primary-2), transparent 70%, var(--mtfr-primary));
+	-webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	animation: mtfr-gira 2.4s linear infinite;
+}
+.mtfr-player[data-estado="conectando"] .mtfr-bubble__ring,
+.mtfr-player[data-estado="esperando"] .mtfr-bubble__ring { background: conic-gradient(var(--mtfr-muted), transparent 60%, var(--mtfr-muted)); animation-duration: 1.2s; }
+.mtfr-bubble__dot { display: none; position: absolute; top: 2px; right: 2px; width: .8em; height: .8em; border-radius: 50%; background: var(--mtfr-error); box-shadow: 0 0 0 2px var(--mtfr-surface); }
+.mtfr-player[data-estado="vivo"] .mtfr-bubble__dot { display: block; animation: mtfr-pulso 1.6s ease-out infinite; }
+.mtfr-player[data-estado="rendido"] .mtfr-bubble__dot { display: block; background: var(--mtfr-muted); }
+.mtfr-design--theme.mtfr-min .mtfr-bubble { background: var(--wp--preset--color--base, #fff); }
+
+/* Opciones de la barra: tamaño, qué muestra y cómo se ve en el celular. */
+.mtfr-player.mtfr-sin-logo .mtfr-logo, .mtfr-player.mtfr-sin-titulo .mtfr-line, .mtfr-player.mtfr-sin-ventana a.mtfr-popup-link { display: none !important; }
+.mtfr-player--bar.mtfr-bar--slim { font-size: 14px; padding-top: .35em; padding-bottom: max(.35em, env(safe-area-inset-bottom)); }
+.mtfr-player--bar.mtfr-bar--slim .mtfr-logo { width: 2.3em; height: 2.3em; }
+.mtfr-player--bar.mtfr-bar--slim .mtfr-btn { width: 2.6em; height: 2.6em; }
+.mtfr-player--bar.mtfr-bar--slim .mtfr-btn .mtfr-ico { width: 1.25em; height: 1.25em; }
+.mtfr-player--bar.mtfr-bar--slim .mtfr-line { flex-basis: auto; flex-grow: 1; min-width: 0; }
+@container (max-width: 600px) {
+	.mtfr-player--bar a.mtfr-popup-link, .mtfr-player--bar .mtfr-vol { display: none !important; }
+	.mtfr-player--bar .mtfr-logo { width: 2.6em; height: 2.6em; }
+	.mtfr-player--bar .mtfr-btn { width: 3em; height: 3em; }
+	.mtfr-player--bar .mtfr-tool { width: 2.2em; height: 2.2em; }
+	.mtfr-player--bar { column-gap: .4em; padding-left: max(.85em, env(safe-area-inset-left)); padding-right: max(.85em, env(safe-area-inset-right)); }
+	.mtfr-bar--movil-mini .mtfr-logo, .mtfr-bar--movil-mini .mtfr-line, .mtfr-bar--movil-mini .mtfr-notice { display: none !important; }
+}
+body:has(.mtfr-player--bar:not(.mtfr-player--top)) { padding-bottom: var(--mtfr-bar-h, 76px); }
+
+/* Vista previa del administrador: la barra se muestra en su sitio, no fija en la pantalla. */
+.mtfr-preview-stage .mtfr-player--bar { position: relative; inset: auto; z-index: auto; }
+
+/* ---------- Panel ampliado (diálogo): toma los colores de la barra ---------- */
+.mtfr-dialog {
+	--mtfr-primary: #3CAF3C; --mtfr-primary-2: #56C956; --mtfr-accent: #86EFAC; --mtfr-bg: #070D07; --mtfr-surface: #0F1A0F; --mtfr-muted: #94A394; --mtfr-error: #EF4444; --mtfr-text: #F2F7F2;
+	padding: 0; margin: auto; border: 0; background: transparent; color: var(--mtfr-text);
+	width: min(440px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: visible;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.mtfr-dialog.mtfr-design--theme {
+	--mtfr-bg: var(--wp--preset--color--base, #fff); --mtfr-surface: var(--wp--preset--color--base, #fff); --mtfr-text: var(--wp--preset--color--contrast, #1e1e1e);
+	color: var(--mtfr-text); font-family: inherit;
+}
+.mtfr-dialog::backdrop { background: rgb(0 0 0 / .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.mtfr-dialog[open] { animation: mtfr-panel .25s ease-out; }
+html.mtfr-panel-abierto { overflow: hidden; }
+.mtfr-dialog__box {
+	position: relative; isolation: isolate; max-height: calc(100dvh - 32px); overflow: auto; border-radius: 28px;
+	background: radial-gradient(90% 60% at 50% 20%, color-mix(in srgb, var(--mtfr-primary) 35%, var(--mtfr-surface)) 0%, var(--mtfr-surface) 65%, var(--mtfr-bg) 100%);
+	box-shadow: 0 30px 80px rgb(0 0 0 / .45), inset 0 0 0 1px color-mix(in srgb, var(--mtfr-text) 9%, transparent);
+}
+/* Fondo: el logo de la emisora en grande y difuminado; encima, un velo del color de fondo para que el texto se lea. */
+.mtfr-dialog__art {
+	position: absolute; inset: 0; z-index: -2; pointer-events: none;
+	background-size: cover; background-position: center; transform: scale(1.6); filter: blur(42px) saturate(1.6); opacity: .75;
+}
+.mtfr-dialog__box:has(.mtfr-dialog__art)::before {
+	content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--mtfr-surface) 35%, transparent) 0%, color-mix(in srgb, var(--mtfr-surface) 70%, transparent) 45%, var(--mtfr-bg) 100%);
+}
+.mtfr-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 14px 14px 0 22px; }
+.mtfr-dialog__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mtfr-accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mtfr-design--theme .mtfr-dialog__eyebrow { color: inherit; opacity: .75; }
+.mtfr-dialog__close {
+	flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; margin: 0;
+	border: 0; border-radius: 50%; cursor: pointer; color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); font: inherit;
+	-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.mtfr-dialog__close .mtfr-ico { width: 24px; height: 24px; }
+.mtfr-dialog__close:hover, .mtfr-dialog__close:focus-visible { background: color-mix(in srgb, currentColor 18%, transparent); }
+.mtfr-dialog__close:focus-visible { outline: 3px solid var(--mtfr-accent); outline-offset: 2px; }
+
+.mtfr-player--panel { padding: 8px 24px 26px; text-align: center; background: transparent; }
+.mtfr-player--panel .mtfr-main { flex-direction: column; gap: 1em; }
+.mtfr-player--panel .mtfr-logo { width: 11em; height: 11em; max-width: 60vw; max-height: 60vw; border-radius: calc(var(--mtfr-radius) * 1.2); box-shadow: 0 24px 50px rgb(0 0 0 / .4), 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent); }
+.mtfr-player--panel[data-estado="vivo"] .mtfr-logo { animation: mtfr-halo 2.4s ease-in-out infinite; }
+.mtfr-player--panel .mtfr-info { align-items: center; width: 100%; }
+.mtfr-player--panel .mtfr-status { align-self: center; }
+.mtfr-player--panel .mtfr-name { font-size: 1.5em; }
+.mtfr-player--panel .mtfr-line { flex-direction: column; justify-content: center; gap: .35em; max-width: 100%; }
+.mtfr-player--panel .mtfr-line .mtfr-title { flex: 0 1 auto; font-size: 1.05em; color: var(--mtfr-accent); -webkit-line-clamp: 3; }
+.mtfr-design--theme.mtfr-player--panel .mtfr-line .mtfr-title { color: inherit; }
+.mtfr-player--panel .mtfr-btn { width: 5em; height: 5em; margin-top: .2em; }
+.mtfr-player--panel .mtfr-btn .mtfr-ico { width: 2.3em; height: 2.3em; }
+.mtfr-player--panel .mtfr-notice { text-align: left; margin: .4em 0 1em; }
+.mtfr-player--panel .mtfr-msg { text-align: left; }
+.mtfr-player--panel a.mtfr-popup-link { justify-content: center; }
+.mtfr-player.mtfr-player--panel { background: transparent; box-shadow: none; border: 0; }
+
+/* En el celular, el panel sube desde abajo. */
+@media (max-width: 600px) {
+	.mtfr-dialog { width: 100vw; max-height: 92dvh; margin: auto 0 0; }
+	.mtfr-dialog__box { max-height: 92dvh; border-radius: 28px 28px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+	.mtfr-dialog[open] { animation-name: mtfr-sube; }
+}
+
+/* ---------- Ventana aparte: mismo estilo que el panel ampliado ---------- */
+.mtfr-popup-body {
+	--mtfr-primary: #3CAF3C; --mtfr-primary-2: #56C956; --mtfr-accent: #86EFAC; --mtfr-bg: #070D07; --mtfr-surface: #0F1A0F; --mtfr-muted: #94A394; --mtfr-error: #EF4444; --mtfr-text: #F2F7F2;
+	box-sizing: border-box; margin: 0; min-height: 100vh; min-height: 100dvh; padding: 16px; position: relative; isolation: isolate; overflow-x: hidden;
+	display: flex; align-items: center; justify-content: center;
+	color: var(--mtfr-text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	background: radial-gradient(90% 60% at 50% 25%, color-mix(in srgb, var(--mtfr-primary) 35%, var(--mtfr-surface)) 0%, var(--mtfr-surface) 65%, var(--mtfr-bg) 100%) fixed;
+}
+.mtfr-popup-body.mtfr-design--theme {
+	--mtfr-bg: var(--wp--preset--color--base, #fff); --mtfr-surface: var(--wp--preset--color--base, #fff); --mtfr-text: var(--wp--preset--color--contrast, #1e1e1e);
+	color: var(--mtfr-text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.mtfr-popup-body > .mtfr-dialog__art { position: fixed; }
+.mtfr-popup-body:has(> .mtfr-dialog__art)::before {
+	content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--mtfr-surface) 35%, transparent) 0%, color-mix(in srgb, var(--mtfr-surface) 70%, transparent) 45%, var(--mtfr-bg) 100%);
+}
+.mtfr-player.mtfr-player--popup { width: 100%; max-width: 420px; padding: 0; text-align: center; background: transparent; box-shadow: none; border: 0; }
+.mtfr-player--popup .mtfr-main { flex-direction: column; gap: 1.1em; }
+.mtfr-player--popup .mtfr-logo { width: 9.5em; height: 9.5em; max-width: 52vw; max-height: 52vw; border-radius: calc(var(--mtfr-radius) * 1.2); box-shadow: 0 24px 50px rgb(0 0 0 / .4), 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent); }
+.mtfr-player--popup[data-estado="vivo"] .mtfr-logo { animation: mtfr-halo 2.4s ease-in-out infinite; }
+.mtfr-player--popup .mtfr-info { align-items: center; width: 100%; }
+.mtfr-player--popup .mtfr-status { align-self: center; }
+.mtfr-player--popup .mtfr-name { font-size: 1.4em; }
+.mtfr-player--popup .mtfr-title { font-size: 1em; color: var(--mtfr-accent); -webkit-line-clamp: 3; }
+.mtfr-design--theme.mtfr-player--popup .mtfr-title { color: inherit; }
+.mtfr-player--popup .mtfr-line { flex-direction: column; justify-content: center; gap: .35em; }
+.mtfr-player--popup .mtfr-line .mtfr-title { flex: 0 1 auto; }
+.mtfr-player--popup .mtfr-btn { width: 5.25em; height: 5.25em; }
+.mtfr-player--popup .mtfr-btn .mtfr-ico { width: 2.4em; height: 2.4em; }
+.mtfr-player--popup .mtfr-notice, .mtfr-player--popup .mtfr-msg { text-align: left; }
+
+/* ---------- Diseño "del tema": hereda letra y colores del sitio ---------- */
+.mtfr-design--theme {
+	--mtfr-primary: var(--wp--preset--color--primary, currentColor);
+	--mtfr-primary-2: var(--wp--preset--color--primary, currentColor);
+	--mtfr-accent: var(--wp--preset--color--primary, currentColor);
+	--mtfr-muted: currentColor;
+	--mtfr-error: #d63638;
+	font-family: inherit;
+	color: inherit;
+}
+.mtfr-design--theme.mtfr-player--card, .mtfr-design--theme.mtfr-player--compact {
+	background: transparent;
+	box-shadow: none;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.mtfr-design--theme.mtfr-player--bar {
+	--mtfr-surface: var(--wp--preset--color--base, #fff); --mtfr-text: var(--wp--preset--color--contrast, #1e1e1e);
+	color: var(--mtfr-text);
+	box-shadow: 0 -8px 26px rgba(0, 0, 0, .1), inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent);
+}
+.mtfr-design--theme.mtfr-player--bar::before { background: linear-gradient(90deg, var(--mtfr-primary), color-mix(in srgb, var(--mtfr-primary) 55%, var(--mtfr-surface)), var(--mtfr-primary)); }
+.mtfr-design--theme.mtfr-player--bar::after { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--mtfr-primary) 40%, #fff), transparent); }
+.mtfr-design--theme.mtfr-player--bar.mtfr-player--top { box-shadow: 0 8px 26px rgba(0, 0, 0, .1); }
+.mtfr-design--theme.mtfr-player--bar a.mtfr-popup-link { background: color-mix(in srgb, currentColor 7%, transparent); }
+.mtfr-design--theme .mtfr-logo { background: color-mix(in srgb, currentColor 8%, transparent); }
+.mtfr-design--theme.mtfr-player--card .mtfr-logo, .mtfr-design--theme.mtfr-player--compact .mtfr-logo { box-shadow: none; }
+.mtfr-design--theme .mtfr-title, .mtfr-design--theme .mtfr-msg, .mtfr-design--theme a.mtfr-popup-link { opacity: .8; }
+.mtfr-design--theme .mtfr-msg { background: color-mix(in srgb, currentColor 6%, transparent); }
+.mtfr-design--theme .mtfr-notice { background: color-mix(in srgb, var(--mtfr-accent) 10%, transparent); color: inherit; }
+/* Botón de contorno: se ve bien sobre fondos claros y oscuros. */
+.mtfr-design--theme .mtfr-btn,
+.mtfr-player.mtfr-design--theme .mtfr-btn {
+	background: transparent; color: var(--mtfr-primary); box-shadow: inset 0 0 0 2px var(--mtfr-primary);
+}
+.mtfr-design--theme[data-estado="vivo"] .mtfr-btn { background: color-mix(in srgb, var(--mtfr-primary) 12%, transparent); }
+.mtfr-design--theme .mtfr-spinner { border-color: color-mix(in srgb, currentColor 25%, transparent) !important; border-top-color: currentColor !important; }
+
+/* ---------- Bloque: respeta los controles de color, letra y bordes del editor ---------- */
+.mtfr-block .mtfr-player { font-size: inherit; }
+.mtfr-block.has-background .mtfr-player { background: transparent; box-shadow: none; border: 0; }
+.mtfr-block.has-text-color .mtfr-player { color: inherit; --mtfr-text: currentColor; --mtfr-muted: currentColor; }
+.mtfr-block[style*="border-radius"] .mtfr-player { border-radius: inherit; }
+.mtfr-block.has-background, .mtfr-block[style*="border-radius"] { overflow: hidden; }
+
+@keyframes mtfr-gira { to { transform: rotate(360deg); } }
+@keyframes mtfr-panel { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes mtfr-sube { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes mtfr-halo {
+	0%, 100% { box-shadow: 0 20px 50px rgb(0 0 0 / .45), 0 0 0 0 color-mix(in srgb, var(--mtfr-primary-2) 45%, transparent); }
+	50% { box-shadow: 0 20px 50px rgb(0 0 0 / .45), 0 0 0 14px color-mix(in srgb, var(--mtfr-primary-2) 0%, transparent); }
+}
+@keyframes mtfr-onda { from { transform: scale(1); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes mtfr-luz { 0% { transform: translateX(-100%); } 100% { transform: translateX(560%); } }
+@keyframes mtfr-aparece { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes mtfr-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes mtfr-pulso {
+	0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mtfr-error) 60%, transparent); }
+	100% { box-shadow: 0 0 0 .55em transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.mtfr-player .mtfr-btn { transition: none; }
+	.mtfr-player[data-estado="vivo"] .mtfr-status::before { animation: none; }
+	.mtfr-eq i { animation: none; transform: scaleY(.7); }
+	.mtfr-player .mtfr-bubble__ring, .mtfr-player--bar.mtfr-min .mtfr-bubble { animation: none !important; }
+	.mtfr-dialog[open], .mtfr-player--panel .mtfr-logo, .mtfr-player--popup .mtfr-logo, .mtfr-player .mtfr-btn::after, .mtfr-player--bar::after { animation: none !important; }
+	.mtfr-player .mtfr-btn::after, .mtfr-player--bar::after { display: none; }
+	.mtfr-eq i:nth-child(2) { transform: scaleY(1); }
+	.mtfr-eq i:nth-child(3) { transform: scaleY(.5); }
+	.mtfr-spinner { animation-duration: 2.4s !important; }
+}
+
+/*
+ * Respaldo para navegadores sin color-mix() (televisores sin Android y equipos antiguos).
+ * Esos navegadores descartan todo el fondo que lo usa y la barra quedaba transparente, como si no
+ * estuviera. Aquí reciben colores sólidos del tema o de los ajustes, sin efectos.
+ */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+	.mtfr-player { background: var(--mtfr-surface); }
+	.mtfr-player--bar { background: var(--mtfr-surface); box-shadow: 0 -6px 20px rgba(0, 0, 0, .25); }
+	.mtfr-player--bar.mtfr-player--top { box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+	.mtfr-player--bar.mtfr-min { background: none; box-shadow: none; }
+	.mtfr-player--bar::before { background: var(--mtfr-primary); }
+	.mtfr-player--bar::after { display: none; }
+	.mtfr-player .mtfr-bubble { box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+	.mtfr-notice { background: rgba(127, 127, 127, .14); }
+	.mtfr-player .mtfr-msg { background: rgba(127, 127, 127, .12); }
+	.mtfr-player[data-estado="rendido"] .mtfr-msg { background: rgba(239, 68, 68, .22); }
+	.mtfr-player .mtfr-tool, .mtfr-player--bar a.mtfr-popup-link, .mtfr-design--theme .mtfr-logo { background: rgba(127, 127, 127, .16); }
+	.mtfr-player .mtfr-tool:hover, .mtfr-player .mtfr-tool:focus,
+	.mtfr-player--bar a.mtfr-popup-link:hover, .mtfr-player--bar a.mtfr-popup-link:focus { background: rgba(127, 127, 127, .3); }
+	.mtfr-vol__range::-webkit-slider-runnable-track { background: rgba(127, 127, 127, .45); }
+	.mtfr-dialog__box, .mtfr-popup-body { background: var(--mtfr-surface); }
+	.mtfr-dialog__close { background: rgba(127, 127, 127, .18); }
+}

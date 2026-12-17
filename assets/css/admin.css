@@ -1,0 +1,88 @@
+/* MTF Radio — página de ajustes. */
+.mtfr-admin .mtfr-radio-line { display: block; margin: 0 0 6px; }
+.mtfr-logo-field { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mtfr-logo-preview { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid #dcdcde; }
+.mtfr-logo-preview[hidden] { display: none; }
+
+.mtfr-appearance { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 1200px) { .mtfr-appearance { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+.mtfr-appearance__preview { position: sticky; top: 48px; }
+.mtfr-preview-stage { padding: 24px; border-radius: 12px; background: repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 50% / 24px 24px; border: 1px solid #dcdcde; }
+.mtfr-colors { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 12px; }
+.mtfr-color { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+
+.mtfr-manual { max-width: 860px; font-size: 14px; line-height: 1.65; }
+.mtfr-manual h2 { margin-top: 2em; padding-top: 1em; border-top: 1px solid #dcdcde; }
+.mtfr-manual h2:first-of-type { border-top: 0; padding-top: 0; }
+.mtfr-manual code, .mtfr-manual pre { background: #f6f7f7; border-radius: 4px; }
+.mtfr-manual pre { padding: 12px 14px; overflow: auto; }
+.mtfr-manual table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+.mtfr-manual th, .mtfr-manual td { border: 1px solid #dcdcde; padding: 8px 10px; text-align: left; vertical-align: top; }
+.mtfr-manual th { background: #f6f7f7; }
+.mtfr-manual .mtfr-toc { columns: 2; padding-left: 1.2em; }
+.mtfr-manual .mtfr-tip { padding: 10px 14px; border-left: 4px solid #2271b1; background: #f0f6fc; }
+
+.mtfr-preview-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+.mtfr-preview-tabs .button.is-active { background: #2271b1; border-color: #2271b1; color: #fff; }
+.mtfr-preview-movil { margin-left: auto; }
+.mtfr-preview-stage.is-movil { max-width: 375px; margin-left: auto; margin-right: auto; padding: 16px 8px; }
+.mtfr-preview-bar[hidden], .mtfr-preview-main[hidden] { display: none; }
+.mtfr-admin tr[hidden] { display: none; }
+.mtfr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Estadísticas */
+.mtfr-stats { max-width: 980px; }
+.mtfr-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin: 0 0 16px; }
+.mtfr-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.mtfr-tile--hero { grid-column: span 2; }
+.mtfr-tile__label { color: #50575e; font-size: 13px; overflow-wrap: anywhere; }
+.mtfr-tile__value { font-size: 28px; font-weight: 600; line-height: 1.1; color: #1d2327; font-variant-numeric: tabular-nums; }
+.mtfr-tile--hero .mtfr-tile__value { font-size: 44px; }
+.mtfr-tile__meta { color: #646970; font-size: 12px; }
+.mtfr-kpis { margin: 0 0 8px; color: #1d2327; font-weight: 600; }
+.mtfr-chart { margin: 0 0 12px; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.mtfr-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mtfr-chart figcaption { margin-top: 6px; color: #646970; font-size: 12px; }
+.mtfr-chart--heat svg { max-width: 760px; }
+.mtfr-gridline { stroke: #f0f0f1; stroke-width: 1; }
+.mtfr-axis { stroke: #c3c4c7; stroke-width: 1; }
+.mtfr-tick { fill: #646970; font-size: 11px; font-variant-numeric: tabular-nums; }
+.mtfr-line { fill: none; stroke: #2271b1; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mtfr-area { fill: #2271b1; fill-opacity: .1; }
+.mtfr-dot { fill: #2271b1; stroke: #fff; stroke-width: 2; }
+.mtfr-hit rect { fill: transparent; }
+.mtfr-hit line, .mtfr-hit circle { opacity: 0; pointer-events: none; }
+.mtfr-hit line { stroke: #8c8f94; stroke-width: 1; }
+.mtfr-hit circle { fill: #2271b1; stroke: #fff; stroke-width: 2; }
+.mtfr-hit:hover line, .mtfr-hit:hover circle { opacity: 1; }
+.mtfr-bar { fill: #2271b1; }
+.mtfr-bar-hit { fill: transparent; }
+.mtfr-bar-g:hover .mtfr-bar { fill: #135e96; }
+.mtfr-bar-g:hover .mtfr-bar-hit { fill: #f6f7f7; }
+.mtfr-cell { stroke: #fff; stroke-width: 1; }
+.mtfr-cell:hover { stroke: #1d2327; stroke-width: 2; }
+.mtfr-cell--empty { fill: #fff; stroke: #dcdcde; stroke-dasharray: 2 2; }
+.mtfr-heat-legend { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.mtfr-heat-ramp { display: inline-block; width: 90px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, #135e96 8%, #f0f6fc), #135e96); }
+.mtfr-table-toggle { margin: 0 0 16px; }
+.mtfr-table-toggle summary { cursor: pointer; color: #2271b1; margin-bottom: 8px; }
+.mtfr-csv { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 600px) { .mtfr-tile--hero { grid-column: auto; } }
+
+.mtfr-stats-options { padding: 12px 16px; margin: 12px 0 8px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.mtfr-line.mtfr-s1 { stroke: #2271b1; }
+.mtfr-line.mtfr-s2 { stroke: #c2410c; stroke-dasharray: 5 3; }
+.mtfr-dot.mtfr-s2 { fill: #c2410c; }
+.mtfr-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; font-size: 12px; color: #1d2327; }
+.mtfr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mtfr-key { display: inline-block; width: 18px; height: 0; border-top: 2px solid #2271b1; }
+.mtfr-key.mtfr-s2 { border-top: 2px dashed #c2410c; }
+.mtfr-split { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.mtfr-share { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.mtfr-share th, .mtfr-share td { padding: 8px 10px; border-bottom: 1px solid #f0f0f1; text-align: left; font-weight: 400; vertical-align: middle; }
+.mtfr-share th { width: 40%; overflow-wrap: anywhere; }
+.mtfr-share td:nth-child(2) { width: 35%; }
+.mtfr-share__bar { display: block; height: 10px; border-radius: 0 4px 4px 0; background: #2271b1; }
+.mtfr-share__num { white-space: nowrap; text-align: right !important; font-variant-numeric: tabular-nums; color: #50575e; }
+.mtfr-escuchas { max-width: 960px; margin-top: 8px; }
+.mtfr-en-vivo { color: #008a20; font-weight: 600; white-space: nowrap; }
