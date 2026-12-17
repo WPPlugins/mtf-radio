@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MTF Radio
  * Description:       Live radio player with several servers: if one fails it switches to another one that is broadcasting, reconnects on its own and shows the song that is playing. No cookies and no data collection.
- * Version:           1.6.5
+ * Version:           1.6.6
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Milton Triviño Fuquen
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MTF_RADIO_VERSION', '1.6.5' );
+define( 'MTF_RADIO_VERSION', '1.6.6' );
 define( 'MTF_RADIO_FILE', __FILE__ );
 define( 'MTF_RADIO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MTF_RADIO_URL', plugin_dir_url( __FILE__ ) );

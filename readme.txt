@@ -4,7 +4,7 @@ Tags: radio, streaming, icecast, audio player, live radio
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ MTF Radio adds a live player for your radio station to your site, built to stay 
 
 Includes a complete **user guide** in MTF Radio → User guide.
 
-Translation ready: all texts can be translated at translate.wordpress.org.
+Spanish translation included (any Spanish locale). Translation ready: all texts can be translated at translate.wordpress.org.
 
 == External services ==
 
@@ -78,6 +78,9 @@ Yes. Its `/wp-json/mtf-radio/` addresses are marked so they are not cached.
 4. User guide inside the admin.
 
 == Changelog ==
+
+= 1.6.6 =
+* The complete Spanish translation is included in the plugin again, for every Spanish locale. A translation downloaded from WordPress.org takes precedence when there is one.
 
 = 1.6.5 =
 * Older browsers (smart TVs without Android, older devices): the sticky bar, panel and separate window get solid fallback colors when the browser does not support color-mix(), so the bar no longer looks transparent or invisible.
